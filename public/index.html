@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CI/CD Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 480px; margin: 60px auto; }
+    input, button { font-size: 16px; padding: 8px; }
+    #result { margin-top: 16px; font-size: 20px; }
+    .error { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h1>CI/CD Demo</h1>
+  <label for="name">Your name</label>
+  <input id="name" placeholder="Type your name">
+  <button id="greet-btn">Greet me</button>
+  <p id="result"></p>
+
+  <script>
+    const btn = document.getElementById("greet-btn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      const name = document.getElementById("name").value;
+      const res = await fetch(`/api/greet?name=${encodeURIComponent(name)}`);
+      const data = await res.json();
+      result.className = res.ok ? "" : "error";
+      result.textContent = res.ok ? data.message : data.error;
+    });
+  </script>
+</body>
+</html>
